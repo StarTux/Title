@@ -4,18 +4,26 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonSyntaxException;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.ParsingException;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
+import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 
 public final class Msg {
     public static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
     private Msg() { }
 
+    /**
+     * Parse a component from either MiniMessage or JSON.  Input
+     * starting with {@code <} is MiniMessage, which can never be
+     * valid JSON.
+     */
     public static Component parseComponent(String in) {
         try {
+            if (in.startsWith("<")) return miniMessage().deserialize(in, EmojiResolver.INSTANCE);
             return GsonComponentSerializer.gson().deserialize(in);
-        } catch (JsonSyntaxException je) {
-            je.printStackTrace();
+        } catch (JsonSyntaxException | ParsingException e) {
+            e.printStackTrace();
             return Component.empty();
         }
     }

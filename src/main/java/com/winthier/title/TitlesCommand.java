@@ -118,8 +118,8 @@ public final class TitlesCommand implements TabExecutor {
         rootNode.addChild("reload").denyTabCompletion()
             .description("Reload all data")
             .senderCaller(this::reload);
-        rootNode.addChild("json").arguments("<title> [json]")
-            .description("Set title json")
+        rootNode.addChild("json").arguments("<title> [json|minimessage]")
+            .description("Set title json or MiniMessage")
             .completers(this::completeTitleArg)
             .senderCaller(this::json);
         rootNode.addChild("namecolor").arguments("<title> [namecolor]")
@@ -686,7 +686,7 @@ public final class TitlesCommand implements TabExecutor {
             : String.join(" ", Arrays.copyOfRange(args, 1, args.length));
         title.setTitleJson(json);
         if (title.getTitleComponent().equals(empty())) {
-            throw new CommandWarn("Bad Json format: " + json);
+            throw new CommandWarn("Bad Json or MiniMessage format: " + json);
         }
         if (0 == plugin.getDb().update(title, "title_json")) {
             throw new CommandWarn("Could not update title: " + title.getName() + "!");

@@ -42,7 +42,7 @@ a category key with a leading `#`, for example `#fishing`.
 | `/titles ranktitles` | Rank titles by number of explicit grants, most common first. |
 | `/titles create <title> <format...>` | Create a title or update its display text. The format accepts Minecraft color codes such as `&6`. |
 | `/titles desc <title> <description...>` | Set the title's description. Alias: `description`. |
-| `/titles json <title> [json]` | Set a custom display component. Omit the JSON to return to the title's formatted text. |
+| `/titles json <title> [component]` | Set a custom display component, either as JSON or, if it starts with `<`, as MiniMessage, e.g. `<gold>Summer <yellow>Games`. MiniMessage can include emoji with `<emoji:name>`. Omit the component to return to the title's formatted text. |
 | `/titles namecolor <title> [color]` | Set the color or text effect applied to the wearer's name. Omit the value to clear it. |
 | `/titles prefix <title> <true-or-false>` | Use `true` to display the title before the wearer's name or `false` to hide the prefix. |
 | `/titles shine <title> [shine]` | Assign the title's default shine. Omit the shine to clear it. |
